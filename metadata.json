@@ -1,0 +1,6 @@
+{
+  "name": "Zain & Huzefa — Wedding Invitation",
+  "description": "A romantic digital wedding invitation for Zain Abbasi and Huzefa Siddiqui, hosted by Rizvana & Naimuddin Abbasi on behalf of The Abbasi Family in Ahmedabad (15–16 January 2027).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

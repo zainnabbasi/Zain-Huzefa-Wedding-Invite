@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@theme {
+  --font-script: "Pinyon Script", Georgia, serif;
+  --font-serif: "Lora", Georgia, "Times New Roman", serif;
+}
+
+:root {
+  --canvas: #FAF4F7;
+  --paper: #FDF9FB;
+  --mist: #F1E3EC;
+  --line: #DFC9D7;
+  --ink: #2E192B;
+  --muted: #6E5265;
+  --plum: #4B1D42;
+  --plum-hover: #3A1533;
+  --orchid: #C26B9A;
+  --gold: #8A6518;
+  --gold-soft: #C5A059;
+}
+
+html {
+  font-family: var(--font-serif);
+  background-color: var(--canvas);
+  color: var(--ink);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--canvas);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+/* Soft paper grain texture for heirloom stationery feel */
+.paper-grain {
+  background-image:
+    radial-gradient(rgba(75, 29, 66, 0.03) 1px, transparent 0),
+    radial-gradient(rgba(194, 107, 154, 0.035) 1px, transparent 0);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* Subtle gold traveling light shimmer for Bismillah & ceremonial dividers */
+@keyframes goldShimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  55%,
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.bismillah-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.bismillah-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255, 245, 224, 0.72) 48%,
+    rgba(197, 160, 89, 0.28) 54%,
+    transparent 76%
+  );
+  transform: translateX(-120%);
+  animation: goldShimmer 5.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+  pointer-events: none;
+}
+
+/* Gentle floating envelope atmosphere */
+@keyframes envelopeFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.envelope-float {
+  animation: envelopeFloat 5.5s ease-in-out infinite;
+}
+
+/* Gentle floral sway */
+@keyframes botanicalSway {
+  0%,
+  100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.2deg);
+  }
+}
+
+.botanical-sway {
+  transform-origin: center bottom;
+  animation: botanicalSway 8s ease-in-out infinite;
+}
+
+/* 3D Envelope Perspective */
+.envelope-scene {
+  perspective: 1400px;
+}
+
+.envelope-flap {
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.envelope-flap.is-open {
+  transform: rotateX(-178deg);
+}
+
+.envelope-flap-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.envelope-flap-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateX(180deg);
+}
+
+/* Wax seal subtle lift & dissolve */
+.wax-seal-btn {
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.35s ease;
+}
+
+.wax-seal-btn.is-broken {
+  transform: translate(-50%, -50%) scale(1.18) rotate(-8deg);
+  opacity: 0;
+}
+
+/* Keepsake letter rising out of envelope */
+.keepsake-letter {
+  transition:
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.6s ease;
+}
+
+/* Scroll reveal transition */
+.reveal-block {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Watercolor soft feathered edge blending into pastel canvas */
+.watercolor-blend {
+  mix-blend-mode: multiply;
+}
+
+.watercolor-feather {
+  mask-image: radial-gradient(ellipse 90% 88% at 50% 50%, #000 72%, transparent 98%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 88% at 50% 50%, #000 72%, transparent 98%);
+}
+
+.watercolor-arch-feather {
+  mask-image: radial-gradient(ellipse 84% 86% at 50% 50%, #000 66%, transparent 96%);
+  -webkit-mask-image: radial-gradient(ellipse 84% 86% at 50% 50%, #000 66%, transparent 96%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .bismillah-shimmer::after,
+  .envelope-float,
+  .botanical-sway {
+    animation: none !important;
+  }
+
+  .reveal-block {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .envelope-flap,
+  .wax-seal-btn,
+  .keepsake-letter {
+    transition: none !important;
+  }
+}
